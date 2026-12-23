@@ -341,6 +341,10 @@ app.get('/api/scan', async (req, res) => {
   }
 });
 
-app.listen(PORT, () => {
-  console.log(`Scanner backend running on http://localhost:${PORT}`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Scanner backend running on http://localhost:${PORT}`);
+  });
+}
+
+module.exports = app;
